@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-slate-100">
+
+  <!-- LOGIN CARD -->
+  <div id="loginPage" class="bg-white w-[380px] p-8 rounded-xl shadow-lg">
+    <h2 class="text-2xl font-semibold text-center text-slate-800 mb-2">
+      Welcome back
+    </h2>
+    <p class="text-sm text-center text-slate-500 mb-6">
+      Please enter your details
+    </p>
+
+    <input id="loginEmail" type="email" placeholder="Email address"
+      class="w-full mb-4 px-4 py-2.5 border border-slate-300 rounded-lg
+             focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+    <input id="loginPassword" type="password" placeholder="Password"
+      class="w-full mb-6 px-4 py-2.5 border border-slate-300 rounded-lg
+             focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+    <button onclick="login()"
+      class="w-full bg-blue-600 text-white py-2.5 rounded-lg
+             font-medium hover:bg-blue-700 transition">
+      Sign in
+    </button>
+
+    <p class="text-center text-sm mt-5 text-slate-600">
+      Don’t have an account?
+      <button onclick="showSignup()" class="text-blue-600 font-medium hover:underline">
+        Sign up
+      </button>
+    </p>
+  </div>
+
+  <!-- SIGNUP CARD -->
+  <div id="signupPage"
+       class="hidden bg-white w-[720px] h-[420px] rounded-xl shadow-lg flex overflow-hidden">
+
+    <!-- LEFT: FORM -->
+    <div class="w-1/2 p-8">
+      <h2 class="text-2xl font-semibold text-slate-800 mb-1">Hello!</h2>
+      <p class="text-sm text-slate-500 mb-6">Please signup to continue</p>
+
+      <input id="signupName" type="text" placeholder="Full Name"
+        class="w-full mb-3 px-3 py-2 border-b border-slate-300
+               focus:outline-none focus:border-emerald-500">
+
+      <input id="signupEmail" type="email" placeholder="Email Address"
+        class="w-full mb-3 px-3 py-2 border-b border-slate-300
+               focus:outline-none focus:border-emerald-500">
+
+      <input id="signupPassword" type="password" placeholder="Password"
+        class="w-full mb-3 px-3 py-2 border-b border-slate-300
+               focus:outline-none focus:border-emerald-500">
+
+      <input id="signupConfirmPassword" type="password" placeholder="Confirm Password"
+        class="w-full mb-6 px-3 py-2 border-b border-slate-300
+               focus:outline-none focus:border-emerald-500">
+
+      <button onclick="signup()"
+        class="w-full bg-emerald-600 text-white py-2 rounded-md
+               hover:bg-emerald-700 transition">
+        Sign Up
+      </button>
+
+      
+
+      <div class="flex justify-center gap-4 mt-3">
+       
+        
+      </div>
+    </div>
+
+    <!-- RIGHT: BRAND PANEL -->
+    <div class="w-1/2 bg-emerald-600 text-white flex flex-col items-center justify-center">
+      
+      <p class="text-sm mb-4">Already have an account?</p>
+
+      <button onclick="showLogin()"
+        class="border border-white px-6 py-1.5 rounded-full
+               hover:bg-white hover:text-emerald-600 transition">
+        Sign In
+      </button>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const DEFAULT_EMAIL = "you@example.com";
+    const DEFAULT_PASSWORD = "admin@123";
+
+    function showSignup() {
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("signupPage").classList.remove("hidden");
+    }
+
+    function showLogin() {
+      document.getElementById("signupPage").classList.add("hidden");
+      document.getElementById("loginPage").classList.remove("hidden");
+    }
+
+    function signup() {
+      const name = signupName.value.trim();
+      const email = signupEmail.value.trim();
+      const password = signupPassword.value.trim();
+      const confirmPassword = signupConfirmPassword.value.trim();
+
+      if (!name || !email || !password || !confirmPassword) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match ");
+        return;
+      }
+
+      localStorage.setItem("user", JSON.stringify({ name, email, password }));
+      alert("Account created successfully");
+      showLogin();
+    }
+
+    function login() {
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value.trim();
+      const storedUser = JSON.parse(localStorage.getItem("user"));
+
+      if (email === DEFAULT_EMAIL && password === DEFAULT_PASSWORD) {
+        alert("Login successful");
+        return;
+      }
+
+      if (storedUser && email === storedUser.email && password === storedUser.password) {
+        alert("Login successful");
+        return;
+      }
+
+      alert("Invalid email or password");
+    }
+  </script>
+
+</body>
+</html>
